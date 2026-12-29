@@ -1,6 +1,6 @@
 <?php
 /**
- * Uninstall routine for Instagramflöde.
+ * Uninstall routine for Hashtagflöde.
  *
  * Cleans up options, scheduled cron events, and local image cache directory.
  */

@@ -153,7 +153,7 @@ class IGHF_Image_Cache {
 				'timeout'     => 15,
 				'redirection' => 3,
 				'sslverify'   => true,
-				'user-agent'  => 'LentzitInstagramHashtag/' . IGHF_VERSION . '; ' . home_url( '/' ),
+				'user-agent'  => 'LentzitHashtagflode/' . IGHF_VERSION . '; ' . home_url( '/' ),
 			)
 		);
 

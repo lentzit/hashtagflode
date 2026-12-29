@@ -1,24 +1,26 @@
 <?php
 /**
- * Plugin Name: Instagramflöde
+ * Plugin Name: Hashtagflöde
  * Plugin URI:  https://lentzit.se
- * Description: Visar egna Instagram-inlägg filtrerade på valfri hashtag med lokal bildcache (GDPR-säker), automatisk token-förnyelse, responsivt antal bilder och tillgänglig lightbox.
- * Version:     1.0.2
+ * Description: Visar dina Instagram-inlägg filtrerade på hashtag med lokal bildcache (GDPR-säker), automatisk token-förnyelse, responsivt antal bilder och tillgänglig lightbox.
+ * Version:     1.1.0
  * Requires at least: 5.8
  * Tested up to: 7.2
  * Requires PHP: 7.4
  * Author:      Lentzit AB
  * Author URI:  https://lentzit.se
  * License:     GPL-2.0-or-later
- * Text Domain: instagram-hashtag
+ * Text Domain: hashtagflode
  */
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'IGHF_VERSION', '1.0.2' );
+define( 'IGHF_VERSION', '1.1.0' );
 define( 'IGHF_FILE', __FILE__ );
 define( 'IGHF_DIR', plugin_dir_path( __FILE__ ) );
 define( 'IGHF_URL', plugin_dir_url( __FILE__ ) );
+// Option names, cron hook, and IGHF_* constants stay unchanged from instagram-hashtag 1.0.x
+// so settings and the encrypted token survive a folder swap to hashtagflode.
 define( 'IGHF_OPTION_SETTINGS', 'ighf_settings' );
 define( 'IGHF_OPTION_DATA', 'ighf_feed_data' );
 define( 'IGHF_CRON_HOOK', 'ighf_sync_event' );
@@ -75,10 +77,10 @@ function ighf_get_settings() {
  */
 function ighf_cron_schedules( $schedules ) {
 	$intervals = array(
-		3  => 'Var 3:e timme (Instagram Hashtag)',
-		6  => 'Var 6:e timme (Instagram Hashtag)',
-		12 => 'Var 12:e timme (Instagram Hashtag)',
-		24 => 'Var 24:e timme (Instagram Hashtag)',
+		3  => 'Var 3:e timme (Hashtagflöde)',
+		6  => 'Var 6:e timme (Hashtagflöde)',
+		12 => 'Var 12:e timme (Hashtagflöde)',
+		24 => 'Var 24:e timme (Hashtagflöde)',
 	);
 
 	foreach ( $intervals as $hours => $label ) {

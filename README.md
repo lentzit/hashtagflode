@@ -1,19 +1,21 @@
-# Instagramflöde
+# Hashtagflöde
 
 Ett lättviktigt, GDPR-säkert och tillgängligt WordPress-tillägg utvecklat av **Lentzit AB** ([lentzit.se](https://lentzit.se)).
 
-Tillägget hämtar egna Instagram-inlägg via Metas officiella **Instagram API with Unified Login** (`graph.facebook.com/v27.0`, primärt) eller **Instagram API with Instagram Login** (`graph.instagram.com`, automatisk fallback), filtrerar på valfri hashtag (med fullt stöd för svenska `å, ä, ö`), lagrar alla bilder lokalt på din egen server och visar flödet via kortkoden `[hashtag_instagram]` med responsivt antal bilder och tillgänglig lightbox.
+Tillägget hämtar egna Instagram-inlägg via Metas officiella **Instagram API with Unified Login** (`graph.facebook.com/v27.0`, primärt) eller **Instagram API with Instagram Login** (`graph.instagram.com`, automatisk fallback), filtrerar på valfri hashtag (med fullt stöd för svenska `å, ä, ö`), lagrar alla bilder lokalt på din egen server och visar flödet via kortkoden `[hashtagflode]` med responsivt antal bilder och tillgänglig lightbox.
+
+Tidigare hette tillägget **Instagramflöde** (`instagram-hashtag`). Från 1.1.0 är visningsnamnet **Hashtagflöde** och plugin-sluggen `hashtagflode`.
 
 ## Funktioner
 
 - **0 kr i licenskostnad** — inga tredjepartstjänster, mellanhandstjänster eller prenumerationer.
-- **100 % lokal bildcache (GDPR-säker)** — bilderna laddas ner till `wp-content/uploads/instagram-hashtag/` och serveras direkt från din egen server. Besökarnas webbläsare gör inga anrop till Metas servrar.
+- **100 % lokal bildcache (GDPR-säker)** — bilderna laddas ner till `wp-content/uploads/instagram-hashtag/` och serveras direkt från din egen server. Besökarnas webbläsare gör inga anrop till Metas servrar. Sökvägen är oförändrad från 1.0.x så befintlig cache kan återanvändas.
 - **Responsivt antal bilder utan sidcache-problem** — styr antal inlägg och kolumner separat för desktop, surfplatta och mobil helt i CSS (utan `wp_is_mobile()`), så sidcache (t.ex. WP Fastest Cache, WP Rocket, LiteSpeed) fungerar felfritt.
 - **Unified Login + Instagram Login** — automatisk detektering av API-läge utifrån token, med stöd för automatisk 60-dagars token-förnyelse för Instagram Login.
 - **Unicode-säker hashtag-filtrering** — stöder `åäöÅÄÖ`, kommaseparerade hashtags och helordsmatchning (t.ex. `#nyhet` matchar inte `#nyheter`).
-- **Krypterad token-lagring** — access token krypteras med AES-256-GCM (eller autentiserad AES-256-CBC) i databasen, visas alltid maskerad i admin och exponeras aldrig i felmeddelanden. Stöder även `define('IGHF_ACCESS_TOKEN', '...');` i `wp-config.php`.
+- **Krypterad token-lagring** — access token krypteras med AES-256-GCM (eller autentiserad AES-256-CBC) i databasen, visas alltid maskerad i admin och exponeras aldrig i felmeddelanden. Stöder även `define('IGHF_ACCESS_TOKEN', '...');` i `wp-config.php`. Optionsnycklar och krypteringskontext är oförändrade från 1.0.x.
 - **Tillgänglig lightbox** — byggd på semantisk `<dialog>` med tangentbordsnavigering (piltangenter + `Esc`), fokusåterställning, WCAG AA-kontrast, stöd för `prefers-reduced-motion` och bläddring som enbart stegar mellan synliga kort på aktuell skärmbredd.
-- **Snabb & skonsam mot temat** — CSS och JS laddas endast på sidor där kortkoden `[hashtag_instagram]` används, med isolerade `.ighf-*`-klasser, `loading="lazy"` och angivna bildmått (noll CLS).
+- **Snabb & skonsam mot temat** — CSS och JS laddas endast på sidor där kortkoden `[hashtagflode]` eller aliaset `[hashtag_instagram]` används, med isolerade `.ighf-*`-klasser, `loading="lazy"` och angivna bildmått (noll CLS).
 
 ## Krav
 
@@ -25,42 +27,56 @@ Tillägget hämtar egna Instagram-inlägg via Metas officiella **Instagram API w
 
 Utkast med exempelbilder och hashtaggen `#exempel` (inga riktiga Instagram-konton eller kundbilder):
 
-1. Desktop-galleri med `[hashtag_instagram]`
+1. Desktop-galleri med `[hashtagflode]`
 2. Surfplatte-layout
 3. Mobil layout
 4. Lightbox med synlig tangentbordsfokus
-5. Inställningssidan **Inställningar → Instagramflöde**
+5. Inställningssidan **Inställningar → Hashtagflöde**
 
 Filerna ligger i [`.wordpress-org/`](.wordpress-org/) som `screenshot-1.png` … `screenshot-5.png`.
 
 ## Installation
 
-1. Ladda ner senaste `instagram-hashtag-x.y.z.zip` från [Releases](../../releases).
+1. Ladda ner senaste `hashtagflode-x.y.z.zip` från [Releases](../../releases). Zip-filen ska innehålla mappen `hashtagflode/`.
 2. Gå till **Tillägg → Lägg till nytt → Ladda upp tillägg** i WordPress-admin och välj `.zip`-filen.
 3. Klicka på **Installera nu** och sedan **Aktivera tillägg**.
-4. Öppna **Inställningar → Instagramflöde** för att koppla ditt Instagram-konto och konfigurera standardvärden.
+4. Öppna **Inställningar → Hashtagflöde** för att koppla ditt Instagram-konto och konfigurera standardvärden.
 
-Vid uppdatering laddar du upp den nya `.zip`-filen på samma sätt och väljer **Ersätt nuvarande med uppladdat** — inställningar och sparad token ligger kvar.
+Vid vanlig uppdatering inom `hashtagflode` laddar du upp den nya `.zip`-filen på samma sätt och väljer **Ersätt nuvarande med uppladdat** — inställningar och sparad token ligger kvar.
+
+## Uppgradera från Instagramflöde 1.0.x
+
+1.0.x använde mappen `instagram-hashtag`. 1.1.0 är ett nytt plugin-slug (`hashtagflode`), så WordPress ser det som ett annat tillägg. Inställningar, krypterad token och lokal bildcache ligger kvar eftersom optionsnycklar, konstanter och cachemapp är oförändrade.
+
+1. Ladda upp och installera `hashtagflode-1.1.0.zip` (mappen `hashtagflode/`), men aktivera det inte ännu om det gamla tillägget fortfarande är aktivt.
+2. **Inaktivera** det gamla tillägget **Instagramflöde** (`instagram-hashtag`).
+3. **Aktivera** **Hashtagflöde**.
+4. Kontrollera **Inställningar → Hashtagflöde**: token, hashtag och övriga värden ska finnas kvar. Befintliga sidor med `[hashtag_instagram]` fortsätter att fungera.
+5. Ta bort den gamla mappen `wp-content/plugins/instagram-hashtag/` (via **Tillägg** → **Ta bort**, eller manuellt). Avinstallera inte via det nya tillägget om du vill behålla inställningarna.
+
+Aktivera inte båda tilläggen samtidigt.
 
 ## Snabbstart
 
-Lägg till kortkoden `[hashtag_instagram]` i ett vanligt **Kortkodsblock** eller **Textblock** i WordPress eller din sidbyggare (undvik `<pre>`/`<code>`-taggar runt kortkoden):
+Lägg till kortkoden `[hashtagflode]` i ett vanligt **Kortkodsblock** eller **Textblock** i WordPress eller din sidbyggare (undvik `<pre>`/`<code>`-taggar runt kortkoden):
 
 ```text
-[hashtag_instagram hashtag="nyheter" antal="8" antal_platta="6" antal_mobil="4" kolumner="4" kolumner_platta="3" kolumner_mobil="2" bildformat="1:1"]
+[hashtagflode hashtag="nyheter" antal="8" antal_platta="6" antal_mobil="4" kolumner="4" kolumner_platta="3" kolumner_mobil="2" bildformat="1:1"]
 ```
 
 Fler exempel:
 
 ```text
-[hashtag_instagram hashtag="nyheter, inspiration" antal="6" antal_mobil="4" kolumner="3" bildformat="4:5" visa_text="ja"]
+[hashtagflode hashtag="nyheter, inspiration" antal="6" antal_mobil="4" kolumner="3" bildformat="4:5" visa_text="ja"]
 ```
 
 ```text
-[hashtag_instagram]
+[hashtagflode]
 ```
 
-Utelämnar du attribut används de globala standardvärdena från **Inställningar → Instagramflöde**.
+Den äldre kortkoden `[hashtag_instagram]` fungerar fortfarande som alias.
+
+Utelämnar du attribut används de globala standardvärdena från **Inställningar → Hashtagflöde**.
 
 ## Kortkodsparametrar
 
@@ -88,7 +104,7 @@ För nya appar använder Meta **Instagram API with Unified Login**. Eftersom til
 3. **Lägg till konto / Instagram Tester:** Klicka på **Add account** (eller lägg till ditt konto som *Instagram Tester* under *App roles → Roles*).
 4. **Acceptera testinbjudan på Instagram:** Logga in på ditt Instagram-konto och gå till **Inställningar → Webbplatsbehörigheter → Appar och webbplatser → Testinbjudningar** och klicka **Acceptera**.
 5. **Generera token:** Gå tillbaka till **API setup with Unified login** och klicka på **Generate token** bredvid ditt konto. Kopiera din System User Access Token.
-6. Klistra in token under **Inställningar → Instagramflöde**, lämna **API-läge** på *Automatisk* och **Instagram Account ID** tomt (hämtas automatiskt), spara och klicka på **Synka nu**.
+6. Klistra in token under **Inställningar → Hashtagflöde**, lämna **API-läge** på *Automatisk* och **Instagram Account ID** tomt (hämtas automatiskt), spara och klicka på **Synka nu**.
 
 > **Tips:** Vill du hellre hålla token utanför databasen kan du definiera `define( 'IGHF_ACCESS_TOKEN', 'din-token' );` i `wp-config.php`.
 

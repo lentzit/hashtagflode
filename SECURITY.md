@@ -1,15 +1,15 @@
 # Säkerhetspolicy
 
-Tack för att du hjälper till att hålla **Instagramflöde** (`instagram-hashtag`) säkert. Den här filen beskriver vilka versioner som stöds och hur du rapporterar sårbarheter.
+Tack för att du hjälper till att hålla **Hashtagflöde** (`hashtagflode`) säkert. Den här filen beskriver vilka versioner som stöds och hur du rapporterar sårbarheter.
 
 ## Versioner som stöds
 
-Säkerhetsuppdateringar ges för den aktuella **1.0.x**-serien.
+Säkerhetsuppdateringar ges för den aktuella **1.1.x**-serien.
 
 | Version | Stöds              |
 | ------- | ------------------ |
-| 1.0.x   | Ja                 |
-| < 1.0   | Nej                |
+| 1.1.x   | Ja                 |
+| < 1.1   | Nej                |
 
 ## Rapportera en sårbarhet
 
@@ -38,7 +38,7 @@ Vi strävar efter att bekräfta mottagandet inom några arbetsdagar och att åte
 
 ### Supported versions
 
-Security updates are provided for the current **1.0.x** series of Instagramflöde.
+Security updates are provided for the current **1.1.x** series of Hashtagflöde.
 
 ### Reporting a vulnerability
 

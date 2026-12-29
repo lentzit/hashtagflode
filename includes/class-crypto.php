@@ -66,7 +66,7 @@ class IGHF_Crypto {
 			defined( 'AUTH_KEY' ) ? AUTH_KEY : '',
 			defined( 'SECURE_AUTH_KEY' ) ? SECURE_AUTH_KEY : '',
 			defined( 'AUTH_SALT' ) ? AUTH_SALT : '',
-			'instagram-hashtag-v1',
+			'instagram-hashtag-v1', // Unchanged so existing encrypted tokens still decrypt after the rename.
 		);
 		return hash( 'sha256', implode( '|', $parts ), true );
 	}

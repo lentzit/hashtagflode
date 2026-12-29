@@ -2,3 +2,5 @@
 # but are excluded from `git archive` release zips.
 .wordpress-org export-ignore
 .wordpress-org/** export-ignore
+.gitignore export-ignore
+.gitattributes export-ignore

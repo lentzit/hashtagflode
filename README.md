@@ -27,13 +27,26 @@ Tidigare hette tillägget **Instagramflöde** (`instagram-hashtag`). Från 1.1.0
 
 Utkast med exempelbilder och hashtaggen `#exempel` (inga riktiga Instagram-konton eller kundbilder):
 
-1. Desktop-galleri med `[hashtagflode]`
-2. Surfplatte-layout
-3. Mobil layout
-4. Lightbox med synlig tangentbordsfokus
-5. Inställningssidan **Inställningar → Hashtagflöde**
+**1. Desktop-galleri med `[hashtagflode]`**
 
-Filerna ligger i [`.wordpress-org/`](.wordpress-org/) som `screenshot-1.png` … `screenshot-5.png`.
+![Desktop-galleri med [hashtagflode]](.wordpress-org/screenshot-1.png)
+
+**2. Surfplatte-layout**
+
+![Surfplatte-layout](.wordpress-org/screenshot-2.png)
+
+**3. Mobil layout**
+
+![Mobil layout](.wordpress-org/screenshot-3.png)
+
+**4. Lightbox med synlig tangentbordsfokus**
+
+![Lightbox med synlig tangentbordsfokus](.wordpress-org/screenshot-4.png)
+
+**5. Inställningssidan **Inställningar → Hashtagflöde****
+
+![Inställningssidan Inställningar → Hashtagflöde](.wordpress-org/screenshot-5.png)
+
 
 ## Installation
 

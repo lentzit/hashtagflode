@@ -17,9 +17,21 @@ Tillägget hämtar egna Instagram-inlägg via Metas officiella **Instagram API w
 
 ## Krav
 
-- WordPress 5.8 eller senare
+- WordPress 5.8 eller senare (testat upp till 7.2)
 - PHP 7.4 eller senare
 - Ett kostnadsfritt Instagram *Professional*-konto (Business eller Creator)
+
+## Skärmdumpar
+
+Utkast med exempelbilder och hashtaggen `#exempel` (inga riktiga Instagram-konton eller kundbilder):
+
+1. Desktop-galleri med `[hashtag_instagram]`
+2. Surfplatte-layout
+3. Mobil layout
+4. Lightbox med synlig tangentbordsfokus
+5. Inställningssidan **Inställningar → Instagramflöde**
+
+Filerna ligger i [`.wordpress-org/`](.wordpress-org/) som `screenshot-1.png` … `screenshot-5.png`.
 
 ## Installation
 
@@ -112,6 +124,10 @@ Tillägget använder isolerade CSS-klasser under `.ighf` och CSS-variabler som d
 ## Avinstallation
 
 När tillägget tas bort via WordPress rensar `uninstall.php` automatiskt databasinställningar, schemalagda cron-jobb och hela den lokala bildcachemappen.
+
+## Säkerhet
+
+Se [SECURITY.md](SECURITY.md) för stödda versioner och hur du rapporterar sårbarheter privat.
 
 ## Ändringslogg
 

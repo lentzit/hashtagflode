@@ -3,8 +3,9 @@
  * Plugin Name: Instagramflöde
  * Plugin URI:  https://lentzit.se
  * Description: Visar egna Instagram-inlägg filtrerade på valfri hashtag med lokal bildcache (GDPR-säker), automatisk token-förnyelse, responsivt antal bilder och tillgänglig lightbox.
- * Version:     1.0.1
+ * Version:     1.0.2
  * Requires at least: 5.8
+ * Tested up to: 7.2
  * Requires PHP: 7.4
  * Author:      Lentzit AB
  * Author URI:  https://lentzit.se
@@ -14,7 +15,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'IGHF_VERSION', '1.0.1' );
+define( 'IGHF_VERSION', '1.0.2' );
 define( 'IGHF_FILE', __FILE__ );
 define( 'IGHF_DIR', plugin_dir_path( __FILE__ ) );
 define( 'IGHF_URL', plugin_dir_url( __FILE__ ) );

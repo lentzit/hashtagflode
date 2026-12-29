@@ -1,0 +1,4 @@
+# WordPress.org plugin assets (screenshots) stay in the repo for review
+# but are excluded from `git archive` release zips.
+.wordpress-org export-ignore
+.wordpress-org/** export-ignore

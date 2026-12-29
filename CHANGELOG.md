@@ -3,6 +3,20 @@
 Alla väsentliga ändringar i **Instagramflöde** (`instagram-hashtag`) dokumenteras i den här filen.  
 Formatet bygger på [Keep a Changelog](https://keepachangelog.com/sv/1.1.0/) och projektet följer [Semantisk versionshantering](https://semver.org/lang/sv/).
 
+## [1.0.2] - 2026-12-29
+### Tillagt
+- `SECURITY.md` med stödda versioner (1.0.x) och privat sårbarhetsrapportering via GitHubs **Report a vulnerability**.
+- `readme.txt` i WordPress.org-format, i linje med `README.md`.
+- Utkast till skärmdumpar under `.wordpress-org/` med exempelbilder och hashtaggen `#exempel` (ingen kunddata).
+- `.gitattributes` så att `.wordpress-org/` kan uteslutas från release-zip via `export-ignore`.
+
+### Ändrat
+- Plugin-huvudet och `IGHF_VERSION` är satta till **1.0.2**.
+- Plugin-huvudet anger **Tested up to: 7.2** (aktuell stabil WordPress-version).
+- `README.md` har fått ett kort avsnitt om skärmdumpar.
+
+Ingen funktionell ändring i synk, cache, kortkod eller lightbox.
+
 ## [1.0.1] - 2026-12-21
 ### Ändrat
 - Bytt visningsnamn på tillägget i WordPress till **Instagramflöde** (fortfarande **Av Lentzit AB** med länk till `https://lentzit.se`).

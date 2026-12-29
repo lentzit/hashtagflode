@@ -1,13 +1,13 @@
 <?php
 /**
- * WordPress admin settings page under Inställningar → Instagramflöde.
+ * WordPress admin settings page under Inställningar → Hashtagflöde.
  */
 
 defined( 'ABSPATH' ) || exit;
 
 class IGHF_Admin {
 
-	const PAGE_SLUG = 'instagram-hashtag';
+	const PAGE_SLUG = 'hashtagflode';
 
 	/**
 	 * Register admin hooks.
@@ -39,8 +39,8 @@ class IGHF_Admin {
 	 */
 	public static function register_menu() {
 		add_options_page(
-			'Instagramflöde',
-			'Instagramflöde',
+			'Hashtagflöde',
+			'Hashtagflöde',
 			'manage_options',
 			self::PAGE_SLUG,
 			array( __CLASS__, 'render_page' )
@@ -107,7 +107,8 @@ class IGHF_Admin {
 			$settings['sync_interval']   = $interval;
 			$settings['max_fetch']       = isset( $_POST['ighf_max_fetch'] ) ? max( 25, min( 200, (int) $_POST['ighf_max_fetch'] ) ) : 100;
 			$settings['hidden_ids']      = isset( $_POST['ighf_hidden_ids'] ) ? sanitize_textarea_field( wp_unslash( $_POST['ighf_hidden_ids'] ) ) : '';
-			$settings['instagram_url']   = isset( $_POST['ighf_instagram_url'] ) ? esc_url_raw( trim( wp_unslash( $_POST['ighf_instagram_url'] ) ) ) : '';
+			$instagram_url_raw           = isset( $_POST['ighf_instagram_url'] ) ? trim( sanitize_text_field( wp_unslash( $_POST['ighf_instagram_url'] ) ) ) : '';
+			$settings['instagram_url']   = '' !== $instagram_url_raw ? esc_url_raw( $instagram_url_raw ) : '';
 			$settings['button_text']     = isset( $_POST['ighf_button_text'] ) ? sanitize_text_field( wp_unslash( $_POST['ighf_button_text'] ) ) : 'Följ oss på Instagram';
 
 			update_option( IGHF_OPTION_SETTINGS, $settings, false );
@@ -154,6 +155,7 @@ class IGHF_Admin {
 		$active_token   = IGHF_Crypto::get_token();
 		$masked_token   = IGHF_Crypto::mask_token( $active_token );
 		$using_const    = IGHF_Crypto::has_constant_token();
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only tab navigation; the value is sanitized with sanitize_key().
 		$active_tab     = isset( $_GET['tab'] ) ? sanitize_key( wp_unslash( $_GET['tab'] ) ) : 'settings';
 		$next_cron      = wp_next_scheduled( IGHF_CRON_HOOK );
 		$detected_mode  = '' !== $active_token ? IGHF_API::detect_api_mode( $active_token, $settings['api_mode'] ) : '';
@@ -168,7 +170,7 @@ class IGHF_Admin {
 		$base_url = admin_url( 'options-general.php?page=' . self::PAGE_SLUG );
 		?>
 		<div class="wrap">
-			<h1>Instagramflöde <span style="font-size:13px;font-weight:400;color:#646970;">v<?php echo esc_html( IGHF_VERSION ); ?></span></h1>
+			<h1>Hashtagflöde <span style="font-size:13px;font-weight:400;color:#646970;">v<?php echo esc_html( IGHF_VERSION ); ?></span></h1>
 			<p class="description">Hämtar egna Instagram-inlägg via Metas officiella API (Unified Login eller Instagram Login), filtrerar på hashtag och lagrar bilderna lokalt på servern (100 % GDPR-säkert).</p>
 
 			<?php settings_errors( 'ighf' ); ?>
@@ -391,8 +393,9 @@ class IGHF_Admin {
 					<p>Lägg till ett vanligt <strong>Kortkodsblock</strong> eller <strong>Textblock</strong> i WordPress eller din sidbyggare och klistra in kortkoden nedan. CSS och JavaScript laddas automatiskt <em>endast</em> på sidor där kortkoden används.</p>
 
 					<h3>Exempel</h3>
-					<pre style="background:#f6f7f7;padding:12px 14px;overflow:auto;"><code>[hashtag_instagram hashtag="nyheter" antal="8" antal_platta="6" antal_mobil="4" kolumner="4" kolumner_platta="3" kolumner_mobil="2" bildformat="1:1"]</code></pre>
-					<pre style="background:#f6f7f7;padding:12px 14px;overflow:auto;"><code>[hashtag_instagram hashtag="nyheter, inspiration" antal="6" antal_mobil="4" kolumner="3" bildformat="4:5" visa_text="ja"]</code></pre>
+					<pre style="background:#f6f7f7;padding:12px 14px;overflow:auto;"><code>[hashtagflode hashtag="nyheter" antal="8" antal_platta="6" antal_mobil="4" kolumner="4" kolumner_platta="3" kolumner_mobil="2" bildformat="1:1"]</code></pre>
+					<pre style="background:#f6f7f7;padding:12px 14px;overflow:auto;"><code>[hashtagflode hashtag="nyheter, inspiration" antal="6" antal_mobil="4" kolumner="3" bildformat="4:5" visa_text="ja"]</code></pre>
+					<p>Den äldre kortkoden <code>[hashtag_instagram]</code> fungerar fortfarande som alias.</p>
 
 					<h3>Alla parametrar</h3>
 					<table class="widefat striped">
@@ -425,7 +428,7 @@ class IGHF_Admin {
 					<h2 style="margin-top:0;">Så hämtar du en gratis Instagram Access Token (API setup with Unified login)</h2>
 					<p>För nya appar använder Meta <strong>Instagram API with Unified Login</strong>. Eftersom tillägget bara läser <strong>ditt eget Instagram-konto</strong> krävs ingen App Review. Instagram-kontot behöver vara ett kostnadsfritt <em>Professional</em>-konto (Business eller Creator).</p>
 					<ol style="line-height:1.85;">
-						<li>Öppna din app (t.ex. <em>instagram-hashtag-feed</em>) i <a href="https://developers.facebook.com/apps/" target="_blank" rel="noopener noreferrer">Meta Developer Portal (developers.facebook.com/apps)</a> och välj <strong>Instagram → API setup with Unified login</strong> i vänstermenyn.</li>
+						<li>Öppna din app (t.ex. <em>hashtagflode-feed</em>) i <a href="https://developers.facebook.com/apps/" target="_blank" rel="noopener noreferrer">Meta Developer Portal (developers.facebook.com/apps)</a> och välj <strong>Instagram → API setup with Unified login</strong> i vänstermenyn.</li>
 						<li><strong>Steg 1 — Skapa konfiguration:</strong> Klicka på <strong>Create new configuration</strong>, ange Redirect URL <code>https://dindoman.se/</code> och spara.</li>
 						<li><strong>Steg 2 — Lägg till Instagram-konto / Tester:</strong> Klicka på <strong>Add account</strong> (eller lägg till kontot som <em>Instagram Tester</em> under <em>App roles → Roles</em>) och välj ditt Instagram-konto.</li>
 						<li><strong>Acceptera testinbjudan på Instagram:</strong> Logga in på ditt Instagram-konto och gå till <strong>Inställningar → Webbplatsbehörigheter → Appar och webbplatser → Testinbjudningar</strong> och klicka <strong>Acceptera</strong>.</li>

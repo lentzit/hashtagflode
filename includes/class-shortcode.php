@@ -1,6 +1,6 @@
 <?php
 /**
- * Shortcode [hashtag_instagram] renderer and conditional asset loader.
+ * Shortcode [hashtagflode] renderer, [hashtag_instagram] alias, and conditional asset loader.
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -20,6 +20,7 @@ class IGHF_Shortcode {
 	 * @return void
 	 */
 	public static function init() {
+		add_shortcode( 'hashtagflode', array( __CLASS__, 'render' ) );
 		add_shortcode( 'hashtag_instagram', array( __CLASS__, 'render' ) );
 		add_action( 'wp_enqueue_scripts', array( __CLASS__, 'register_assets' ) );
 	}
@@ -32,13 +33,13 @@ class IGHF_Shortcode {
 	public static function register_assets() {
 		wp_register_style(
 			'ighf-styles',
-			IGHF_URL . 'assets/css/instagram-hashtag.css',
+			IGHF_URL . 'assets/css/hashtagflode.css',
 			array(),
 			IGHF_VERSION
 		);
 		wp_register_script(
 			'ighf-script',
-			IGHF_URL . 'assets/js/instagram-hashtag.js',
+			IGHF_URL . 'assets/js/hashtagflode.js',
 			array(),
 			IGHF_VERSION,
 			true
@@ -121,12 +122,14 @@ class IGHF_Shortcode {
 	}
 
 	/**
-	 * Render [hashtag_instagram] shortcode.
+	 * Render [hashtagflode] or the backwards-compatible [hashtag_instagram] alias.
 	 *
-	 * @param array|string $atts Shortcode attributes.
+	 * @param array|string $atts    Shortcode attributes.
+	 * @param string       $content Enclosed content (unused).
+	 * @param string       $tag     Shortcode tag being rendered.
 	 * @return string HTML output.
 	 */
-	public static function render( $atts ) {
+	public static function render( $atts, $content = '', $tag = 'hashtagflode' ) {
 		$settings = ighf_get_settings();
 		$data     = IGHF_API::get_feed_data();
 
@@ -150,7 +153,7 @@ class IGHF_Shortcode {
 				'knapp_url'       => $settings['instagram_url'],
 			),
 			is_array( $atts ) ? $atts : array(),
-			'hashtag_instagram'
+			in_array( $tag, array( 'hashtagflode', 'hashtag_instagram' ), true ) ? $tag : 'hashtagflode'
 		);
 
 		$raw_antal      = (int) $atts['antal'];
@@ -198,7 +201,7 @@ class IGHF_Shortcode {
 
 		if ( empty( $render_posts ) ) {
 			if ( current_user_can( 'manage_options' ) ) {
-				return '<div class="ighf-admin-notice" role="status">' . esc_html( 'Instagram Hashtag: Inga matchande inlägg hittades ännu. Kontrollera inställningarna under Inställningar → Instagramflöde.' ) . '</div>';
+				return '<div class="ighf-admin-notice" role="status">' . esc_html( 'Hashtagflöde: Inga matchande inlägg hittades ännu. Kontrollera inställningarna under Inställningar → Hashtagflöde.' ) . '</div>';
 			}
 			return '';
 		}
@@ -260,18 +263,11 @@ class IGHF_Shortcode {
 					$btn_label  = $has_responsive_counts
 						? sprintf( 'Öppna Instagram-inlägg %d: %s', $index + 1, $alt )
 						: sprintf( 'Öppna Instagram-inlägg %d av %d: %s', $index + 1, count( $render_posts ), $alt );
-					$item_attrs = '';
-					if ( $index >= $antal ) {
-						$item_attrs .= ' data-ighf-hide-desktop="1"';
-					}
-					if ( $index >= $antal_platta ) {
-						$item_attrs .= ' data-ighf-hide-tablet="1"';
-					}
-					if ( $index >= $antal_mobil ) {
-						$item_attrs .= ' data-ighf-hide-mobile="1"';
-					}
+					$hide_desktop = $index >= $antal;
+					$hide_tablet  = $index >= $antal_platta;
+					$hide_mobile  = $index >= $antal_mobil;
 					?>
-					<li class="ighf-item"<?php echo $item_attrs; ?>>
+					<li class="ighf-item"<?php echo $hide_desktop ? ' data-ighf-hide-desktop="' . esc_attr( '1' ) . '"' : ''; ?><?php echo $hide_tablet ? ' data-ighf-hide-tablet="' . esc_attr( '1' ) . '"' : ''; ?><?php echo $hide_mobile ? ' data-ighf-hide-mobile="' . esc_attr( '1' ) . '"' : ''; ?>>
 						<button type="button" class="ighf-card" data-ighf-open="<?php echo esc_attr( (string) $index ); ?>" aria-label="<?php echo esc_attr( $btn_label ); ?>">
 							<span class="ighf-media">
 								<img

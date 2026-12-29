@@ -10,7 +10,9 @@ Formatet bygger på [Keep a Changelog](https://keepachangelog.com/sv/1.1.0/) och
 - Inställningssidan heter **Inställningar → Hashtagflöde**.
 - Optionsnycklar (`ighf_settings`, `ighf_feed_data`), konstanter (`IGHF_*`), cron-hook och cachemapp (`uploads/instagram-hashtag/`) är oförändrade så sparad token och inställningar överlever mappbytet.
 - Plugin-huvudet och `IGHF_VERSION` är satta till **1.1.0**.
-- Plugin-huvudet anger **Tested up to: 7.2**.
+- **Tested up to: 7.2** anges i `readme.txt`.
+- Plugin Check-åtgärder: escapade dold-attribut i kortkoden, `wp_delete_file()` / WP_Filesystem för cachefiler, prefixade globala variabler i `uninstall.php`.
+- `readme.txt` har engelsk kort beskrivning och Description, med ett svenskt avsnitt under **Svenska**.
 
 ### Tillagt
 - `SECURITY.md` med stödda versioner och privat sårbarhetsrapportering via GitHubs **Report a vulnerability**.

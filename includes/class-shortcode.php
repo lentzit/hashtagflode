@@ -263,18 +263,11 @@ class IGHF_Shortcode {
 					$btn_label  = $has_responsive_counts
 						? sprintf( 'Öppna Instagram-inlägg %d: %s', $index + 1, $alt )
 						: sprintf( 'Öppna Instagram-inlägg %d av %d: %s', $index + 1, count( $render_posts ), $alt );
-					$item_attrs = '';
-					if ( $index >= $antal ) {
-						$item_attrs .= ' data-ighf-hide-desktop="1"';
-					}
-					if ( $index >= $antal_platta ) {
-						$item_attrs .= ' data-ighf-hide-tablet="1"';
-					}
-					if ( $index >= $antal_mobil ) {
-						$item_attrs .= ' data-ighf-hide-mobile="1"';
-					}
+					$hide_desktop = $index >= $antal;
+					$hide_tablet  = $index >= $antal_platta;
+					$hide_mobile  = $index >= $antal_mobil;
 					?>
-					<li class="ighf-item"<?php echo $item_attrs; ?>>
+					<li class="ighf-item"<?php echo $hide_desktop ? ' data-ighf-hide-desktop="' . esc_attr( '1' ) . '"' : ''; ?><?php echo $hide_tablet ? ' data-ighf-hide-tablet="' . esc_attr( '1' ) . '"' : ''; ?><?php echo $hide_mobile ? ' data-ighf-hide-mobile="' . esc_attr( '1' ) . '"' : ''; ?>>
 						<button type="button" class="ighf-card" data-ighf-open="<?php echo esc_attr( (string) $index ); ?>" aria-label="<?php echo esc_attr( $btn_label ); ?>">
 							<span class="ighf-media">
 								<img

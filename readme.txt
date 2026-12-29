@@ -8,15 +8,37 @@ Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Visar dina Instagram-inlägg filtrerade på hashtag med lokal GDPR-säker bildcache och tillgänglig lightbox.
+Show your Instagram posts filtered by hashtag, with a local GDPR-safe image cache and an accessible lightbox.
 
 == Description ==
+
+Hashtagflöde is a lightweight WordPress plugin from [Lentzit AB](https://lentzit.se). It fetches posts from your own Instagram account, filters them by hashtag, and displays the feed with the `[hashtagflode]` shortcode. The older `[hashtag_instagram]` shortcode remains available as an alias.
+
+The plugin uses Meta's official **Instagram API with Unified Login** (`graph.facebook.com`), with automatic fallback to **Instagram API with Instagram Login** (`graph.instagram.com`). Images are stored on your own server, so visitors' browsers do not request files from Meta's servers.
+
+= Features =
+
+* No license fee and no third-party services required to display the feed.
+* 100% local image cache in `wp-content/uploads/instagram-hashtag/` for GDPR-safe display. The path is unchanged from 1.0.x.
+* Hashtag filtering with Swedish characters (`å, ä, ö`), comma-separated tags, and whole-word matching.
+* Responsive image counts and columns for desktop, tablet, and mobile, controlled in CSS without `wp_is_mobile()`.
+* Encrypted access-token storage (AES-256) and masked display in admin.
+* Accessible lightbox built on `<dialog>` with keyboard navigation, focus restore, and `prefers-reduced-motion` support.
+* CSS and JavaScript load only on pages that use the shortcode.
+
+= Requirements =
+
+* WordPress 5.8 or later
+* PHP 7.4 or later
+* A free Instagram Professional account (Business or Creator)
+
+= Svenska =
 
 Hashtagflöde är ett lättviktigt WordPress-tillägg från [Lentzit AB](https://lentzit.se). Det hämtar inlägg från ditt eget Instagram-konto, filtrerar på valfri hashtag och visar flödet med kortkoden `[hashtagflode]`. Den äldre kortkoden `[hashtag_instagram]` fungerar som alias.
 
 Tillägget använder Metas officiella **Instagram API with Unified Login** (`graph.facebook.com`) med automatisk fallback till **Instagram API with Instagram Login** (`graph.instagram.com`). Alla bilder sparas lokalt på din server, så besökarnas webbläsare anropar inte Metas servrar.
 
-= Funktioner =
+**Funktioner**
 
 * Ingen licenskostnad och inga tredjepartstjänster för att visa flödet.
 * 100 % lokal bildcache i `wp-content/uploads/instagram-hashtag/` (GDPR-säker visning). Sökvägen är oförändrad från 1.0.x.
@@ -26,7 +48,7 @@ Tillägget använder Metas officiella **Instagram API with Unified Login** (`gra
 * Tillgänglig lightbox byggd på `<dialog>` med tangentbordsnavigering, fokusåterställning och stöd för `prefers-reduced-motion`.
 * CSS och JavaScript laddas bara på sidor där kortkoden används.
 
-= Krav =
+**Krav**
 
 * WordPress 5.8 eller senare
 * PHP 7.4 eller senare
@@ -93,11 +115,12 @@ Vid avinstallation rensas databasinställningar, schemalagda synkjobb och den lo
 == Changelog ==
 
 = 1.1.0 =
-* Nytt visningsnamn **Hashtagflöde** och slug `hashtagflode` (tidigare Instagramflöde / `instagram-hashtag`).
-* Primär kortkod `[hashtagflode]`; `[hashtag_instagram]` finns kvar som alias.
-* Optionsnycklar, konstanter och cachemapp oförändrade så inställningar och krypterad token överlever mappbytet.
-* Tillagt SECURITY.md, readme.txt och skärmdumputkast.
-* Plugin-huvudet anger Tested up to: 7.2.
+* New display name **Hashtagflöde** and slug `hashtagflode` (previously Instagramflöde / `instagram-hashtag`).
+* Primary shortcode `[hashtagflode]`; `[hashtag_instagram]` remains as an alias.
+* Option keys, constants, and cache folder unchanged so settings and the encrypted token survive the folder swap.
+* Added SECURITY.md, readme.txt, and screenshot drafts.
+* Tested up to: 7.2 is declared in readme.txt.
+* Plugin Check cleanups: escaped hide attributes, WordPress filesystem helpers, prefixed uninstall variables.
 
 = 1.0.1 =
 * Bytt visningsnamn till Instagramflöde.

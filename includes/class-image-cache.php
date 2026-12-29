@@ -58,7 +58,64 @@ class IGHF_Image_Cache {
 			@file_put_contents( $htaccess_file, $rules );
 		}
 
-		return is_dir( $dir ) && is_writable( $dir );
+		return is_dir( $dir ) && wp_is_writable( $dir );
+	}
+
+	/**
+	 * Initialize the WordPress filesystem API when available.
+	 *
+	 * @return object|null WP_Filesystem instance or null.
+	 */
+	private static function get_filesystem() {
+		global $wp_filesystem;
+
+		if ( ! $wp_filesystem ) {
+			if ( ! function_exists( 'WP_Filesystem' ) ) {
+				require_once ABSPATH . 'wp-admin/includes/file.php';
+			}
+			WP_Filesystem();
+		}
+
+		return $wp_filesystem ? $wp_filesystem : null;
+	}
+
+	/**
+	 * Delete a cache file via WP_Filesystem or wp_delete_file().
+	 *
+	 * @param string $filepath Absolute file path.
+	 * @return bool True when the file is gone afterwards.
+	 */
+	private static function delete_file( $filepath ) {
+		$filepath = (string) $filepath;
+		if ( '' === $filepath || ! file_exists( $filepath ) ) {
+			return false;
+		}
+
+		$filesystem = self::get_filesystem();
+		if ( $filesystem ) {
+			$filesystem->delete( $filepath );
+		} else {
+			wp_delete_file( $filepath );
+		}
+
+		return ! file_exists( $filepath );
+	}
+
+	/**
+	 * Move a temp cache file into place via WP_Filesystem, with a rename fallback.
+	 *
+	 * @param string $from Source path.
+	 * @param string $to   Destination path.
+	 * @return bool
+	 */
+	private static function move_file( $from, $to ) {
+		$filesystem = self::get_filesystem();
+		if ( $filesystem && $filesystem->move( $from, $to, true ) ) {
+			return true;
+		}
+
+		// phpcs:ignore WordPress.WP.AlternativeFunctions.rename_rename -- Fallback when WP_Filesystem is unavailable so cache writes keep working.
+		return (bool) @rename( $from, $to );
 	}
 
 	/**
@@ -179,7 +236,7 @@ class IGHF_Image_Cache {
 
 		$info = @getimagesize( $tmp_path );
 		if ( ! is_array( $info ) || empty( $info[0] ) || empty( $info[1] ) || empty( $info['mime'] ) ) {
-			@unlink( $tmp_path );
+			self::delete_file( $tmp_path );
 			return null;
 		}
 
@@ -191,7 +248,7 @@ class IGHF_Image_Cache {
 
 		$mime = strtolower( (string) $info['mime'] );
 		if ( ! isset( $mime_map[ $mime ] ) ) {
-			@unlink( $tmp_path );
+			self::delete_file( $tmp_path );
 			return null;
 		}
 
@@ -205,14 +262,14 @@ class IGHF_Image_Cache {
 				'webp' => 'image/webp',
 			) );
 			if ( empty( $checked['type'] ) || ! isset( $mime_map[ $checked['type'] ] ) ) {
-				@unlink( $tmp_path );
+				self::delete_file( $tmp_path );
 				return null;
 			}
 		}
 
 		$final_path = trailingslashit( $paths['dir'] ) . $filename;
-		if ( ! @rename( $tmp_path, $final_path ) ) {
-			@unlink( $tmp_path );
+		if ( ! self::move_file( $tmp_path, $final_path ) ) {
+			self::delete_file( $tmp_path );
 			return null;
 		}
 
@@ -254,7 +311,7 @@ class IGHF_Image_Cache {
 		foreach ( $files as $filepath ) {
 			$base = basename( $filepath );
 			if ( preg_match( '/^ig-([a-zA-Z0-9_-]+)\.(jpg|png|webp)$/', $base, $m ) ) {
-				if ( ! isset( $keep[ $m[1] ] ) && @unlink( $filepath ) ) {
+				if ( ! isset( $keep[ $m[1] ] ) && self::delete_file( $filepath ) ) {
 					$deleted++;
 				}
 			}
@@ -279,7 +336,7 @@ class IGHF_Image_Cache {
 		$files   = glob( trailingslashit( $dir ) . 'ig-*.*' );
 		if ( is_array( $files ) ) {
 			foreach ( $files as $filepath ) {
-				if ( is_file( $filepath ) && @unlink( $filepath ) ) {
+				if ( is_file( $filepath ) && self::delete_file( $filepath ) ) {
 					$deleted++;
 				}
 			}

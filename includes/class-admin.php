@@ -107,7 +107,8 @@ class IGHF_Admin {
 			$settings['sync_interval']   = $interval;
 			$settings['max_fetch']       = isset( $_POST['ighf_max_fetch'] ) ? max( 25, min( 200, (int) $_POST['ighf_max_fetch'] ) ) : 100;
 			$settings['hidden_ids']      = isset( $_POST['ighf_hidden_ids'] ) ? sanitize_textarea_field( wp_unslash( $_POST['ighf_hidden_ids'] ) ) : '';
-			$settings['instagram_url']   = isset( $_POST['ighf_instagram_url'] ) ? esc_url_raw( trim( wp_unslash( $_POST['ighf_instagram_url'] ) ) ) : '';
+			$instagram_url_raw           = isset( $_POST['ighf_instagram_url'] ) ? trim( sanitize_text_field( wp_unslash( $_POST['ighf_instagram_url'] ) ) ) : '';
+			$settings['instagram_url']   = '' !== $instagram_url_raw ? esc_url_raw( $instagram_url_raw ) : '';
 			$settings['button_text']     = isset( $_POST['ighf_button_text'] ) ? sanitize_text_field( wp_unslash( $_POST['ighf_button_text'] ) ) : 'Följ oss på Instagram';
 
 			update_option( IGHF_OPTION_SETTINGS, $settings, false );
@@ -154,6 +155,7 @@ class IGHF_Admin {
 		$active_token   = IGHF_Crypto::get_token();
 		$masked_token   = IGHF_Crypto::mask_token( $active_token );
 		$using_const    = IGHF_Crypto::has_constant_token();
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only tab navigation; the value is sanitized with sanitize_key().
 		$active_tab     = isset( $_GET['tab'] ) ? sanitize_key( wp_unslash( $_GET['tab'] ) ) : 'settings';
 		$next_cron      = wp_next_scheduled( IGHF_CRON_HOOK );
 		$detected_mode  = '' !== $active_token ? IGHF_API::detect_api_mode( $active_token, $settings['api_mode'] ) : '';
